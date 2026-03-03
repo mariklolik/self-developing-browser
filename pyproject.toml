@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "browser"
+dynamic = ["version"]
+description = "A self-developing browser."
+requires-python = ">=3.10"
+dependencies = [
+    "httpx",
+    "rich",
+    "typer",
+]
+
+[project.scripts]
+browser = "browser.cli:app"
+
+[tool.hatch.version]
+path = "src/browser/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/browser"]
